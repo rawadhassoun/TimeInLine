@@ -23,7 +23,7 @@ class _HomeState extends State<Home> {
   bool roundUp = false;
   bool showFinishTime = true;
 
-  // Open Settings page
+
   void openSettings() async {
 
     final result = await Navigator.push(
@@ -50,7 +50,6 @@ class _HomeState extends State<Home> {
     }
   }
 
-  // Calculate waiting time
   void calculate() {
 
     double n = double.tryParse(people) ?? 0;
@@ -68,22 +67,18 @@ class _HomeState extends State<Home> {
 
     } else {
 
-      // Convert seconds to minutes
       if (timeUnit == 'Seconds') {
         t = t / 60;
       }
 
-      // Calculate rounds and waiting time
       double rounds = (n / counters).ceilToDouble();
 
       double wait = rounds * t;
 
-      // Add 10% safety buffer
       if (buffer) {
         wait = wait * 1.10;
       }
 
-      // Round up to 5 minutes
       if (roundUp) {
         wait = (wait / 5).ceil() * 5;
       }
@@ -101,7 +96,6 @@ class _HomeState extends State<Home> {
         waitingTime = '$minutes minutes';
       }
 
-      // Calculate expected finishing time
       DateTime finish = DateTime.now().add(
         Duration(minutes: totalMinutes),
       );
@@ -128,7 +122,6 @@ class _HomeState extends State<Home> {
             '${finish.minute.toString().padLeft(2, '0')}';
       }
 
-      // Open Result page
       Navigator.push(
         context,
         MaterialPageRoute(
@@ -176,7 +169,6 @@ class _HomeState extends State<Home> {
 
             const SizedBox(height: 30),
 
-            // People ahead
             TextField(
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
@@ -190,7 +182,6 @@ class _HomeState extends State<Home> {
 
             const SizedBox(height: 20),
 
-            // Average service time
             TextField(
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(
@@ -204,7 +195,6 @@ class _HomeState extends State<Home> {
 
             const SizedBox(height: 20),
 
-            // Queue type
             DropdownButtonFormField<String>(
               value: queueType,
               decoration: const InputDecoration(
@@ -232,7 +222,6 @@ class _HomeState extends State<Home> {
 
             const SizedBox(height: 20),
 
-            // Active counters
             DropdownButtonFormField<int>(
               value: counters,
               decoration: const InputDecoration(
@@ -256,7 +245,6 @@ class _HomeState extends State<Home> {
 
             const SizedBox(height: 30),
 
-            // Settings button
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
@@ -267,7 +255,6 @@ class _HomeState extends State<Home> {
 
             const SizedBox(height: 10),
 
-            // Calculate button
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
